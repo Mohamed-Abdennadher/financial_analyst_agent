@@ -1,0 +1,27 @@
+[project]
+name = "finantial-bi-analyst"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "accelerate>=1.14.0",
+    "beautifulsoup4>=4.15.0",
+    "bitsandbytes>=0.49.2",
+    "llama-cpp-python>=0.3.33",
+    "lxml>=6.1.1",
+    "matplotlib>=3.11.0",
+    "numpy>=2.5.1",
+    "opencv-python>=5.0.0.93",
+    "pandas>=3.0.3",
+    "pdftext>=0.7.0",
+    "pillow>=10.4.0",
+    "qwen-vl-utils>=0.0.14",
+    "surya-ocr>=0.21.1",
+    "transformers>=5.13.0",
+]
+
+environments = [
+    "SURYA_INFERENCE_BACKEND=llamacpp",
+    "LLAMA_CPP_BINARY=C:/dev/llama-cpp/llama-server.exe"
+]

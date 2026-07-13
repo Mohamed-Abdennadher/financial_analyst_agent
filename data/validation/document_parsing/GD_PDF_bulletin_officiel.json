@@ -1,0 +1,490 @@
+{
+  "dataset_name": "Financial_Pipeline_Golden_Dataset",
+  "dataset_metadata": {
+    "version": "3.1-verified",
+    "description": "Structured extraction of bulletin_officiel.pdf (the file actually uploaded in this conversation), built with the same schema as the reference example: hierarchy-aware content_type, structural_target for raw text/CER/WER/TEDS, semantic_target for exact-match value extraction.",
+    "_note": "Content was independently re-extracted from the source PDF (pdftotext -layout, pdfinfo, pdffonts, and page rasterization at 150 DPI) rather than copied from any example supplied in context. Two corrections versus a same-named reference example are flagged inline below where relevant."
+  },
+  "documents": [
+    {
+      "document_id": "bulletin_officiel.pdf",
+      "document_metadata_target": {
+        "doc_type": "Bulletin Officiel du CMF",
+        "year": 2026,
+        "entity": "Conseil du Marché Financier",
+        "language": "fr",
+        "physical_page_count": 6
+        
+      },
+      "pages": [
+        {
+          "page_number": 8,
+          "blocks": [
+            {
+              "block_id": "p8_pagemark_01",
+              "content_type": "page_marker",
+              "structural_target": { "raw_text": "Page -8-" },
+              "semantic_target": { "extracted_data": {} }
+            },
+            {
+              "block_id": "p8_doctype_01",
+              "content_type": "document_type_label",
+              "structural_target": {
+                "raw_text": "Communiqué du Conseil du Marché Financier",
+                "_note": "This label sits at the TOP of the page, directly under the page marker and above the main heading — it is not a bottom-of-page footer."
+              },
+              "semantic_target": { "extracted_data": {} }
+            },
+            {
+              "block_id": "p8_heading_1",
+              "content_type": "heading_1",
+              "structural_target": {
+                "raw_text": "PRECISIONS RELATIVES AUX INFORMATIONS ESG A FOURNIR PAR\nLES SOCIETES FAISANT APPEL PUBLIC A L'EPARGNE DANS LES\nNOTES AUX ETATS FINANCIERS"
+              },
+              "semantic_target": { "extracted_data": {} }
+            },
+            {
+              "block_id": "p8_text_01",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "Dans le prolongement du communiqué du Conseil du Marché Financier (CMF) du 25 décembre 2025, relatif aux informations à fournir au niveau des états financiers arrêtés au 31 décembre 2025, par les sociétés faisant appel public à l'épargne, concernant les facteurs environnementaux, sociaux et de gouvernance (ESG) et le Mécanisme d'Ajustement Carbone aux Frontières (MACF), et suite au colloque organisé par le CMF en collaboration avec l'Ordre des Experts Comptables de Tunisie le 22 janvier 2026 sur ce thème et aux interrogations posées par les participants audit colloque, le CMF souhaite apporter les précisions suivantes quant à ses attentes en matière d'information financière liée à la durabilité."
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "communique_reference_date": "25 décembre 2025",
+                  "date_etats_financiers": "31 décembre 2025",
+                  "colloque_date": "22 janvier 2026",
+                  "colloque_partenaire": "Ordre des Experts Comptables de Tunisie"
+                }
+              }
+            },
+            {
+              "block_id": "p8_text_02",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "Les présentes précisions ont pour objet d'accompagner les sociétés faisant appel public à l'épargne dans l'application du cadre comptable existant. Elles s'inscrivent dans une logique transitoire pour l'exercice clos au 31 décembre 2025 et ne créent pas, à ce titre, d'obligations nouvelles de nature normative."
+              },
+              "semantic_target": { "extracted_data": {} }
+            },
+            {
+              "block_id": "p8_text_03",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "Conformément à sa mission de protection de l'épargne investie en valeurs mobilières, et de renforcement de la transparence du marché financier, le CMF rappelle que les notes annexes aux états financiers des sociétés faisant appel public à l'épargne doivent comporter une section dédiée aux informations financières significatives liées aux facteurs ESG."
+              },
+              "semantic_target": { "extracted_data": {} }
+            },
+            {
+              "block_id": "p8_text_04",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "Cette information est fournie, sur la base d'une appréciation de la matérialité financière, conformément au cadre conceptuel de la comptabilité tel que prévu par le décret n°96-2459 du 30 décembre 1996, lorsque ces facteurs sont susceptibles d'influencer de manière significative la situation financière, la performance, la continuité d'exploitation ou les perspectives de la société."
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "decret_reference": "n°96-2459",
+                  "decret_date": "30 décembre 1996"
+                }
+              }
+            },
+            {
+              "block_id": "p8_text_05",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "À cet effet et pour l'élaboration de cette section, les sociétés peuvent s'appuyer sur les principes des normes internationales de durabilité IFRS S1 et IFRS S2, dans le respect du cadre conceptuel de la comptabilité."
+              },
+              "semantic_target": {
+                "extracted_data": { "normes_referencees": ["IFRS S1", "IFRS S2"] }
+              }
+            },
+            {
+              "block_id": "p8_footer_01",
+              "content_type": "footer",
+              "structural_target": { "raw_text": "N°7639 Vendredi 26 juin 2026" },
+              "semantic_target": { "extracted_data": {} }
+            }
+          ]
+        },
+        {
+          "physical_page_index": 2,
+          "page_number": 9,
+          "blocks": [
+            {
+              "block_id": "p9_pagemark_01",
+              "content_type": "page_marker",
+              "structural_target": { "raw_text": "Page -9-" },
+              "semantic_target": { "extracted_data": {} }
+            },
+            {
+              "block_id": "p9_text_01",
+              "content_type": "paragraph",
+              "structural_target": { "raw_text": "Cette section devrait au moins couvrir les quatre axes suivants :" },
+              "semantic_target": { "extracted_data": {} }
+            },
+            {
+              "block_id": "p9_list_item_a",
+              "content_type": "list_item",
+              "structural_target": {
+                "raw_text": "a. Mode de gouvernance :\nDescription des structures, rôles et responsabilités en matière de supervision et de pilotage des enjeux ESG, y compris l'implication des organes de gouvernance dans la mesure où ces éléments contribuent à l'appréciation de la gestion des risques ESG susceptibles d'avoir une incidence financière significative."
+              },
+              "semantic_target": { "extracted_data": { "axe_id": "a", "axe_titre": "Mode de gouvernance" } }
+            },
+            {
+              "block_id": "p9_list_item_b",
+              "content_type": "list_item",
+              "structural_target": {
+                "raw_text": "b. Stratégie ESG :\nPrésentation des orientations stratégiques de la société en matière ESG, de leur articulation avec la stratégie globale et, le cas échéant, des objectifs fixés dans la mesure où ces orientations stratégiques ont une incidence significative sur les hypothèses comptables, les perspectives financières ou les principaux agrégats des états financiers."
+              },
+              "semantic_target": { "extracted_data": { "axe_id": "b", "axe_titre": "Stratégie ESG" } }
+            },
+            {
+              "block_id": "p9_list_item_c",
+              "content_type": "list_item",
+              "structural_target": {
+                "raw_text": "c. Gestion des risques et opportunités :\nIdentification et analyse des risques et opportunités ESG matériellement significatifs au regard de leur incidence potentielle sur la situation financière, la performance ou les perspectives de la société."
+              },
+              "semantic_target": { "extracted_data": { "axe_id": "c", "axe_titre": "Gestion des risques et opportunités" } }
+            },
+            {
+              "block_id": "p9_list_item_d",
+              "content_type": "list_item",
+              "structural_target": {
+                "raw_text": "d. Indicateurs quantitatifs et/ou qualitatifs :\nCommunication, le cas échéant, d'indicateurs quantitatifs et/ou qualitatifs jugés matériellement significatifs au regard de l'analyse de la matérialité financière réalisée par la société."
+              },
+              "semantic_target": { "extracted_data": { "axe_id": "d", "axe_titre": "Indicateurs quantitatifs et/ou qualitatifs" } }
+            },
+            {
+              "block_id": "p9_text_02",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "Les indicateurs quantitatifs et qualitatifs relatifs aux facteurs environnementaux, sociaux et de gouvernance sont identifiés à l'issue d'une analyse des risques et de la matérialité financière, conformément aux principes d'importance relative ainsi qu'à l'équilibre entre coûts et avantages consacrés par le cadre conceptuel de la comptabilité."
+              },
+              "semantic_target": { "extracted_data": {} }
+            },
+            {
+              "block_id": "p9_text_03",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "L'absence de publication d'indicateurs ne saurait, à elle seule, constituer un manquement, dès lors que la société est en mesure d'en justifier le caractère non matériel de l'exposition ou par le niveau de maturité des systèmes d'information au regard de sa situation spécifique."
+              },
+              "semantic_target": { "extracted_data": {} }
+            },
+            {
+              "block_id": "p9_text_04",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "Pour les états financiers clos au 31 décembre 2025, l'information ESG fournie dans les notes aux états financiers, s'inscrit dans une phase transitoire. Lorsque les sociétés ne disposent pas encore de systèmes d'information ou de données suffisamment matures pour produire des indicateurs quantitatifs complets et fiables, elles peuvent recourir à une information qualitative pertinente. Cette information qualitative vise à décrire la démarche ESG adoptée par la société, les actions engagées, les dispositifs de gouvernance et de gestion des risques en cours de déploiement, ainsi que le calendrier envisagé pour la mise en place progressive d'indicateurs quantitatifs."
+              },
+              "semantic_target": { "extracted_data": {} }
+            },
+            {
+              "block_id": "p9_footer_01",
+              "content_type": "footer",
+              "structural_target": { "raw_text": "N°7639 Vendredi 26 juin 2026" },
+              "semantic_target": { "extracted_data": {} }
+            }
+          ]
+        },
+        {
+          "physical_page_index": 3,
+          "page_number": 10,
+          "blocks": [
+            { "block_id": "p10_pagemark_01", "content_type": "page_marker", "structural_target": { "raw_text": "Page -10-" }, "semantic_target": { "extracted_data": {} } },
+            {
+              "block_id": "p10_text_01",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "Cette approche relève d'une logique de « Comply or Explain » visant à accompagner les sociétés dans une montée en maturité graduelle du reporting ESG, sans remettre en cause les principes de matérialité financière, de proportionnalité et d'image fidèle. Le cas échéant, la société indique les principaux postes des états financiers susceptibles d'être affectés par les enjeux ESG, conformément aux principes du cadre conceptuel de la comptabilité et, à titre d'orientation, aux principes des normes internationales de durabilité IFRS S1 et IFRS S2."
+              },
+              "semantic_target": { "extracted_data": { "approche_reporting": "Comply or Explain" } }
+            },
+            {
+              "block_id": "p10_text_02",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "En ce qui concerne l'information relative au Mécanisme d'Ajustement Carbone aux Frontières (MACF) à fournir dans les notes aux états financiers arrêtés au 31 décembre 2025, les sociétés concernées par ce Mécanisme, apprécient conformément au cadre conceptuel de la comptabilité, si leur exposition au dispositif MACF est de nature à avoir une incidence financière significative."
+              },
+              "semantic_target": { "extracted_data": {} }
+            },
+            {
+              "block_id": "p10_text_03",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "L'absence de publication d'indicateurs sur cette question, ne saurait constituer un manquement dès lors qu'elle est justifiée par le caractère non matériel de l'exposition ou par le niveau de maturité des systèmes d'information. Dans ce cas, et dans le cadre de la logique de « Comply or Explain » adoptée pour l'exercice 2025, l'information relative au MACF peut revêtir un caractère principalement qualitatif, visant à décrire la démarche d'identification des flux concernés, les travaux engagés et le calendrier envisagé pour la mise en conformité progressive."
+              },
+              "semantic_target": { "extracted_data": {} }
+            },
+            {
+              "block_id": "p10_text_04",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "Le CMF invite l'ensemble des sociétés faisant appel public à l'épargne à renforcer progressivement leurs dispositifs de gouvernance, de gestion des risques et de reporting relatifs aux facteurs ESG, en étroite coordination avec leurs commissaires aux comptes, afin de garantir la qualité, la fiabilité et la pertinence des informations communiquées au marché."
+              },
+              "semantic_target": { "extracted_data": {} }
+            },
+            {
+              "block_id": "p10_docref_01",
+              "content_type": "document_reference",
+              "structural_target": { "raw_text": "2026 – AC - 003" },
+              "semantic_target": { "extracted_data": { "document_reference_code": "2026 – AC - 003" } }
+            },
+            { "block_id": "p10_footer_01", "content_type": "footer", "structural_target": { "raw_text": "N°7639 Vendredi 26 juin 2026" }, "semantic_target": { "extracted_data": {} } }
+          ]
+        },
+        {
+          "physical_page_index": 4,
+          "page_number": 23,
+          "blocks": [
+            { "block_id": "p23_pagemark_01", "content_type": "page_marker", "structural_target": { "raw_text": "Page -23-" }, "semantic_target": { "extracted_data": {} } },
+            { "block_id": "p23_heading_2_01", "content_type": "heading_2", "structural_target": { "raw_text": "Cinquième résolution : Affectation du Résultat de l'exercice 2025" }, "semantic_target": { "extracted_data": {} } },
+            {
+              "block_id": "p23_text_01",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "Après examen des états financiers de l'exercice clos le 31 Décembre 2025, faisant ressortir un résultat net bénéficiaire de 3 273 947 Dinars, le Conseil d'Administration décide de proposer à l'Assemblée Générale Ordinaire des actionnaires, l'affectation du résultat comme suit :"
+              },
+              "semantic_target": {
+                "_note": "Narrative figure (3 273 947) differs slightly from the table's precise figure (3 273 946,742) due to rounding in the source document; both are preserved distinctly.",
+                "extracted_data": { "resultat_net_beneficiaire_narrative_dt": 3273947 }
+              }
+            },
+            {
+              "block_id": "p23_table_01",
+              "content_type": "table",
+              "structural_target": {
+                "_note": "Two-column key/amount table; no explicit header row in source.",
+                "grid": [
+                  ["Résultat net de l'exercice", "3 273 946,742"],
+                  ["Résultats reportés", "6 316 018,028"],
+                  ["Total", "9 589 964,770"],
+                  ["Fonds Social", "-50 000,000"],
+                  ["Solde Disponible", "9 539 964,770"],
+                  ["Dividendes à distribuer (0,070 Dinar/action) à prélever sur le Report à Nouveau (soumis à la retenue à la source au taux en vigueur).", "-1 081 080,000"],
+                  ["Report à nouveau", "8 458 884,770"]
+                ]
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "resultat_net_exercice_dt": 3273946.742,
+                  "resultats_reportes_dt": 6316018.028,
+                  "total_dt": 9589964.770,
+                  "fonds_social_dt": -50000.000,
+                  "solde_disponible_dt": 9539964.770,
+                  "dividendes_a_distribuer_dt": -1081080.000,
+                  "report_a_nouveau_dt": 8458884.770,
+                  "dividende_par_action_dt": 0.070
+                }
+              }
+            },
+            {
+              "block_id": "p23_text_02",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "Le dividende unitaire sera mis en paiement à raison de 0,070 Dinar par action soit un montant total d'Un Million Quatre Vingt-Un Mille Quatre Vingt Dinars (1 081 080,000), à prélever sur le solde disponible.\nLes dividendes seront mis en paiement à partir du ……………………."
+              },
+              "semantic_target": {
+                "extracted_data": { "dividende_total_dt": 1081080.000, "date_mise_en_paiement": null }
+              }
+            },
+            { "block_id": "p23_text_03", "content_type": "paragraph", "structural_target": { "raw_text": "Mise aux voix, cette résolution est adoptée à ………………. des présents." }, "semantic_target": { "extracted_data": {} } },
+            { "block_id": "p23_heading_2_02", "content_type": "heading_2", "structural_target": { "raw_text": "Sixième résolution : Approbation du Rapport de Gestion du Groupe SIAME" }, "semantic_target": { "extracted_data": {} } },
+            {
+              "block_id": "p23_text_04",
+              "content_type": "paragraph",
+              "structural_target": { "raw_text": "Après avoir entendu la lecture du rapport d'activité du groupe SIAME, relatif à l'exercice clos le 31/12/2025, l'Assemblée Générale Ordinaire, approuve dans son intégralité ledit rapport." },
+              "semantic_target": { "extracted_data": { "groupe_concerne": "SIAME", "date_cloture_exercice": "31/12/2025" } }
+            },
+            { "block_id": "p23_text_05", "content_type": "paragraph", "structural_target": { "raw_text": "Mise aux voix, cette résolution est adoptée à ………………. des présents." }, "semantic_target": { "extracted_data": {} } },
+            { "block_id": "p23_heading_2_03", "content_type": "heading_2", "structural_target": { "raw_text": "Septième résolution : Approbation des Etats Financiers Consolidés" }, "semantic_target": { "extracted_data": {} } },
+            {
+              "block_id": "p23_text_06",
+              "content_type": "paragraph",
+              "structural_target": { "raw_text": "Après avoir entendu la lecture du rapport des Commissaires aux comptes sur les comptes consolidés, l'Assemblée Générale Ordinaire, approuve les états financiers consolidés de la société, arrêtés au 31/12/2025 (bilan, état de résultat, flux de trésorerie et notes aux états financiers)." },
+              "semantic_target": { "extracted_data": { "date_cloture_exercice": "31/12/2025" } }
+            },
+            { "block_id": "p23_text_07", "content_type": "paragraph", "structural_target": { "raw_text": "Mise aux voix, cette résolution est adoptée à ………………… des présents." }, "semantic_target": { "extracted_data": {} } },
+            { "block_id": "p23_heading_2_04", "content_type": "heading_2", "structural_target": { "raw_text": "Huitième résolution : Fixation des jetons de présence à allouer aux Administrateurs au titre de l'exercice 2025" }, "semantic_target": { "extracted_data": {} } },
+            {
+              "block_id": "p23_text_08",
+              "content_type": "paragraph",
+              "structural_target": { "raw_text": "L'Assemblée Générale Ordinaire, décide d'allouer aux Administrateurs, un montant forfaitaire brut fixé à Huit Mille Sept Cent Cinquante Dinars (8 750 DT) bruts par administrateur à titre de jetons de présence pour l'exercice 2025." },
+              "semantic_target": { "extracted_data": { "jetons_presence_par_administrateur_dt": 8750 } }
+            },
+            { "block_id": "p23_text_09", "content_type": "paragraph", "structural_target": { "raw_text": "Mise aux voix, cette résolution est adoptée à ……………….. des présents." }, "semantic_target": { "extracted_data": {} } },
+            { "block_id": "p23_footer_01", "content_type": "footer", "structural_target": { "raw_text": "N°7639 Vendredi 26 juin 2026" }, "semantic_target": { "extracted_data": {} } }
+          ]
+        },
+        {
+          "physical_page_index": 5,
+          "page_number": 29,
+          "blocks": [
+            { "block_id": "p29_pagemark_01", "content_type": "page_marker", "structural_target": { "raw_text": "Page -29-" }, "semantic_target": { "extracted_data": {} } },
+            {
+              "block_id": "p29_table_01",
+              "content_type": "table",
+              "structural_target": {
+                "_note": "CORRECTION vs. a reading-order-scrambled extraction: with layout-aware extraction (pdftotext -layout), the column header row and the 10 category section labels are correctly positioned INSIDE the table (before their respective row groups), not bunched after row 58. 'OPCVM DE CAPITALISATION' functions as an overarching table title printed once above the first sub-category; the remaining 9 labels are row-group headers with confidently determined boundaries below.",
+                "column_headers": ["N°", "Dénomination", "Gestionnaire", "Date d'ouverture", "VL au 31/12/2025", "VL antérieure", "Dernière VL"],
+                "table_title": "OPCVM DE CAPITALISATION",
+                "section_groups": [
+                  { "section": "SICAV OBLIGATAIRES", "rows": "1-16" },
+                  { "section": "FCP OBLIGATAIRES - VL QUOTIDIENNE", "rows": "17-25" },
+                  { "section": "FCP OBLIGATAIRES - VL HEBDOMADAIRE", "rows": "26" },
+                  { "section": "SICAV MIXTES", "rows": "27-30" },
+                  { "section": "FCP MIXTES - VL QUOTIDIENNE", "rows": "31-42" },
+                  { "section": "FCP MIXTES - VL HEBDOMADAIRE", "rows": "43-55" },
+                  { "section": "FCP MONETAIRE - VL QUOTIDIENNE", "rows": "56" },
+                  { "section": "SICAV ACTIONS", "rows": "57" },
+                  { "section": "FCP ACTIONS - VL HEBDOMADAIRE", "rows": "58" }
+                ],
+                "grid": [
+                  ["1", "TUNISIE SICAV", "TUNISIE VALEURS ASSET MANAGEMENT", "20/07/92", "131,359", "135,428", "135,448"],
+                  ["2", "SICAV PATRIMOINE OBLIGATAIRE", "TUNISIE VALEURS ASSET MANAGEMENT", "16/04/07", "184,119", "190,475", "190,504"],
+                  ["3", "UNION FINANCIERE SALAMMBO SICAV", "UNION CAPITAL", "01/02/99", "151,696", "155,933", "155,956"],
+                  ["4", "SICAV L'EPARGNE OBLIGATAIRE", "STB FINANCE", "18/09/17", "165,830", "171,130", "171,159"],
+                  ["5", "LA GENERALE OBLIG-SICAV", "CGI", "01/06/01", "156,578", "160,299", "160,316"],
+                  ["6", "FIDELITY SICAV PLUS", "MAC SA", "27/09/18", "163,479", "168,334", "168,362"],
+                  ["7", "FINA O SICAV", "FINACORP", "11/02/08", "148,415", "152,312", "152,331"],
+                  ["8", "SICAV AMEN", "AMEN INVEST", "01/10/92", "61,194", "63,127", "63,137"],
+                  ["9", "SICAV BH CAPITALISATION", "BH INVEST", "22/09/94", "45,127", "46,438", "46,445"],
+                  ["10", "POSTE OBLIGATAIRE SICAV TANIT", "BH INVEST", "06/07/09", "153,423", "158,034", "158,059"],
+                  ["11", "BTK SICAV", "BTK CONSEIL", "16/10/00", "134,316", "138,062", "138,083"],
+                  ["12", "INTERNATIONALE OBLIGATAIRE SICAV", "UIB FINANCE", "07/10/98", "134,213", "138,328", "138,351"],
+                  ["13", "TUNISO-EMIRATIE SICAV", "AUTO GEREE", "07/05/07", "115,794", "119,773", "119,794"],
+                  ["14", "SICAV CAPITALISATION PLUS", "SBT", "04/12/24", "107,343", "110,464", "110,482"],
+                  ["15", "AFC AMANETT SICAV", "AFC", "05/12/24", "108,373", "111,546", "111,563"],
+                  ["16", "ATTIJARI PREMIUM SICAV", "ATTIJARI GESTION", "08/08/25", "101,925", "104,406", "104,417"],
+                  ["17", "FCP SALAMETT CAP", "AFC", "02/01/07", "23,481", "24,110", "24,114"],
+                  ["18", "MCP SAFE FUND", "MENA CAPITAL PARTNERS", "30/12/14", "163,147", "168,042", "168,065"],
+                  ["19", "FCP WAFA OBLIGATAIRE CAPITALISATION", "TSI", "15/11/17", "154,717", "159,057", "159,074"],
+                  ["20", "UGFS BONDS FUND", "UGFS-NA", "10/07/15", "14,830", "15,238", "15,240"],
+                  ["21", "FCP BNA CAPITALISATION", "BNA CAPITAUX", "03/04/07", "227,199", "233,856", "233,894"],
+                  ["22", "FCP SMART EQUILIBRE OBLIGATAIRE", "SMART ASSET MANAGEMENT", "18/12/15", "127,181", "130,504", "130,522"],
+                  ["23", "ATTIJARI FCP OBLIGATAIRE", "ATTIJARI GESTION", "23/08/21", "132,985", "136,878", "136,898"],
+                  ["24", "FCP PROGRÈS OBLIGATAIRE", "BNA CAPITAUX", "03/04/07", "18,602", "19,152", "19,155"],
+                  ["25", "FCP LEPTIS OBLIGATAIRE CAP", "LEPTIS ASSET MANAGEMENT", "25/04/24", "113,867", "118,084", "118,103"],
+                  ["26", "FCP MAGHREBIA PRUDENCE", "UFI", "23/01/06", "2,520", "2,617", "2,622"],
+                  ["27", "SICAV PLUS", "TUNISIE VALEURS ASSET MANAGEMENT", "17/05/93", "85,246", "90,238", "90,377"],
+                  ["28", "SICAV PROSPERITY", "TUNISIE VALEURS ASSET MANAGEMENT", "25/04/94", "177,793", "193,223", "193,824"],
+                  ["29", "SICAV OPPORTUNITY", "TUNISIE VALEURS ASSET MANAGEMENT", "11/11/01", "134,948", "156,400", "156,938"],
+                  ["30", "AMEN ALLIANCE SICAV", "AMEN INVEST", "17/02/20", "139,702", "143,582", "143,596"],
+                  ["31", "FCP AXIS ACTIONS DYNAMIQUE", "BMCE CAPITAL ASSET MANAGEMENT", "02/04/08", "201,413", "260,150", "263,119"],
+                  ["32", "FCP AXIS PLACEMENT EQUILIBRE", "BMCE CAPITAL ASSET MANAGEMENT", "02/04/08", "725,391", "873,025", "880,131"],
+                  ["33", "FCP KOUNOUZ", "TSI", "28/07/08", "227,064", "285,213", "288,628"],
+                  ["34", "FCP VALEURS AL KAOUTHER", "TUNISIE VALEURS ASSET MANAGEMENT", "06/09/10", "133,347", "160,401", "160,731"],
+                  ["35", "FCP VALEURS MIXTES", "TUNISIE VALEURS ASSET MANAGEMENT", "09/05/11", "192,550", "212,643", "213,372"],
+                  ["36", "MCP CEA FUND", "MENA CAPITAL PARTNERS", "30/12/14", "219,929", "262,888", "264,238"],
+                  ["37", "MCP EQUITY FUND", "MENA CAPITAL PARTNERS", "30/12/14", "201,389", "244,107", "245,735"],
+                  ["38", "FCP VALEURS CEA", "TUNISIE VALEURS ASSET MANAGEMENT", "04/06/07", "36,499", "45,605", "45,906"],
+                  ["39", "STB EVOLUTIF FCP", "STB FINANCE", "19/01/16", "117,256", "128,555", "129,049"],
+                  ["40", "FCP GAT VIE MODERE", "GAT INVESTISSEMENT", "29/04/22", "1,377", "1,624", "1,629"],
+                  ["41", "FCP GAT VIE CROISSANCE", "GAT INVESTISSEMENT", "29/04/22", "1,500", "1,927", "1,936"],
+                  ["42", "FCP BNA CEA", "BNA CAPITAUX", "27/03/25", "110,139", "140,809", "142,786"],
+                  ["43", "FCP AXIS CAPITAL PRUDENT", "BMCE CAPITAL ASSET MANAGEMENT", "05/02/04", "3 036,892", "3 512,505", "3 587,274"],
+                  ["44", "FCP CEA MAXULA", "MAXULA BOURSE", "04/05/09", "335,722", "465,086", "469,260"],
+                  ["45", "FCP MAGHREBIA DYNAMIQUE", "UFI", "23/01/06", "4,247", "5,369", "5,440"],
+                  ["46", "FCP MAGHREBIA MODERE", "UFI", "23/01/06", "3,652", "4,451", "4,493"],
+                  ["47", "UGFS ISLAMIC FUND", "UGFS-NA", "11/12/14", "54,424", "64,751", "66,228"],
+                  ["48", "FCP HAYETT MODERATION", "AMEN INVEST", "24/03/15", "1,578", "1,625", "1,626"],
+                  ["49", "FCP HAYETT PLENITUDE", "AMEN INVEST", "24/03/15", "1,598", "1,917", "1,938"],
+                  ["50", "FCP HAYETT VITALITE", "AMEN INVEST", "24/03/15", "1,689", "2,131", "2,159"],
+                  ["51", "FCP PERSONNEL UIB EPARGNE ACTIONS", "MAC SA", "19/05/17", "21,778", "26,135", "26,186"],
+                  ["52", "FCP BIAT-CEA PNT TUNISAIR", "TUNISIE VALEURS ASSET MANAGEMENT", "06/11/17", "17,145", "21,906", "21,861"],
+                  ["53", "FCP ILBOURSA CEA", "MAC SA", "21/06/21", "22,294", "27,458", "27,702"],
+                  ["54", "FCP VALEURS SERENITE 2028", "TUNISIE VALEURS ASSET MANAGEMENT", "17/04/23", "6 617,405", "7 562,706", "7 555,073"],
+                  ["55", "FCP AMEN CEA", "AMEN INVEST", "28/03/11", "123,577", "171,474", "173,236"],
+                  ["56", "FCP VALEURS MONETAIRE", "TUNISIE VALEURS ASSET MANAGEMENT", "30/03/26", null, "100,919", "100,934"],
+                  ["57", "UBCI-UNIVERS ACTIONS SICAV", "UNION CAPITAL", "10/04/00", "133,084", "163,050", "164,210"],
+                  ["58", "FCP MAGHREBIA SELECT ACTIONS", "UFI", "15/09/09", "1,849", "2,523", "2,584"]
+                ]
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "n_funds_total": 58,
+                  "row_56_vl_31_12_2025": null,
+                  "row_56_note": "Fund opened 30/03/26, after reference date 31/12/2025; only two VL values (VL antérieure, Dernière VL) printed in source."
+                }
+              }
+            },
+            { "block_id": "p29_footer_01", "content_type": "footer", "structural_target": { "raw_text": "N°7639 Vendredi 26 juin 2026" }, "semantic_target": { "extracted_data": {} } }
+          ]
+        },
+        {
+          "physical_page_index": 6,
+          "page_number": null,
+          "_note": "No 'Page -N-' marker and no 'N°7639 Vendredi 26 juin 2026' footer are printed anywhere on this physical page (verified against both the text layer and a 150-DPI rasterization) — unlike every other page in this file. The content continues directly from printed page -29-.",
+          "blocks": [
+            {
+              "block_id": "p6_heading_1",
+              "content_type": "heading_1",
+              "structural_target": { "raw_text": "Mise à jour le 24/06/2026" },
+              "semantic_target": { "extracted_data": { "date_mise_a_jour": "24/06/2026" } }
+            },
+            { "block_id": "p6_heading_1_communique", "content_type": "heading_1", "structural_target": { "raw_text": "COMMUNIQUE" }, "semantic_target": { "extracted_data": {} } },
+            {
+              "block_id": "p6_text_01",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "Il est porté à la connaissance du public et des intermédiaires en bourse qu'à la suite de sa mise à jour par le déclassement de la « Société Commerciale Import-Export du Gouvernorat de Nabeul - El Karama -» et le changement du siège social de la société « Carthage Cement », la liste des sociétés et organismes faisant appel public à l'épargne s'établit comme suit :"
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "societe_declassee": "Société Commerciale Import-Export du Gouvernorat de Nabeul - El Karama",
+                  "societe_changement_siege": "Carthage Cement"
+                }
+              }
+            },
+            { "block_id": "p6_heading_2_01", "content_type": "heading_2", "structural_target": { "raw_text": "LISTE INDICATIVE DES SOCIETES & ORGANISMES\nFAISANT APPEL PUBLIC A L'EPARGNE*" }, "semantic_target": { "extracted_data": {} } },
+            { "block_id": "p6_heading_2_02", "content_type": "heading_2", "structural_target": { "raw_text": "I.- SOCIETES ADMISES A LA COTE\nMarché Principal" }, "semantic_target": { "extracted_data": {} } },
+            {
+              "block_id": "p6_table_01",
+              "content_type": "table",
+              "structural_target": {
+                "_note": "Page is cut off after row 30 of the 'Marché Principal' list; rows 31+ are not present in this file and are not fabricated here.",
+                "grid": [
+                  ["N°", "Dénomination sociale", "Siège social", "Tél."],
+                  ["1", "Adv e-Technologies- AeTECH", "Z.I Ariana Aéroport - 03 rue des métiers La Charguia II- BP 290 - 2035 Tunis Carthage -", "71 940 094"],
+                  ["2", "Air Liquide Tunisie", "37, rue des entrepreneurs, ZI La Charguia II -2035 Ariana-", "70 164 600"],
+                  ["3", "Amen Bank", "Avenue Mohamed V -1002 TUNIS-", "71 835 500"],
+                  ["4", "Arab Tunisian Bank \"ATB\"", "9, rue Hédi Nouira -1001 TUNIS-", "71 351 155"],
+                  ["5", "Arab Tunisian Lease \"ATL\"", "Ennour Building, Centre Urbain Nord 1082 Tunis Mahrajène", "70 135 000"],
+                  ["6", "Assurances Maghrebia S.A", "Angle 64, rue de Palestine-22, rue du Royaume d'Arabie Saoudite -1002 TUNIS-", "71 788 800"],
+                  ["7", "Assurances Maghrebia Vie", "24, rue du Royaume d'Arabie Saoudite 1002 Tunis", "71 155 700"],
+                  ["8", "Attijari Leasing", "Rue du Lac d'Annecy - 1053 Les Berges du Lac-", "71 862 122"],
+                  ["9", "Automobile Réseau Tunisien et Services -ARTES-", "39, avenue Kheireddine Pacha -1002 TUNIS-", "71 841 100"],
+                  ["10", "Banque Attijari de Tunisie \"Attijari bank\"", "24, Rue HédiKarray, Centre Urbain Nord - 1080 Tunis -", "70 012 000"],
+                  ["11", "Banque de Tunisie \"BT\"", "2, rue de Turquie -1000 TUNIS-", "71 332 188"],
+                  ["12", "Banque de Tunisie et des Emirats S.A \"BTE\"", "Boulevard BejiCaid Essebsi -lot AFH- DC8, Centre Urbain Nord -1082 TUNIS-", "71 112 000"],
+                  ["13", "Banque Internationale Arabe de Tunisie \"BIAT\"", "70-72, avenue Habib Bourguiba -1000 TUNIS-", "71 340 733"],
+                  ["14", "Banque Nationale Agricole \"BNA BANK\"", "Avenue Mohamed V 1002 Tunis", "71 830 543"],
+                  ["15", "Best Lease", "54, Avenue Charles Nicolles Mutuelle ville -1002 Tunis-", "71 799 011"],
+                  ["16", "BH ASSURANCE", "Immeuble Assurances Salim lot AFH BC5 Centre Urbain Nord -1003 Tunis", "71 948 700"],
+                  ["17", "BH BANK", "18, Avenue Mohamed V 1080 Tunis", "71 126 000"],
+                  ["18", "BH Leasing", "Rue Zohra Faiza-Immeuble BH Assurance, Centre Urbain Nord -1082 Tunis Mahrajène-", "71 189 700"],
+                  ["19", "BNA Assurances", "Cité Les Pins, Les Berges du Lac II -Tunis-", "70 026 000"],
+                  ["20", "Carthage Cement", "Lot 4.1.1, rue des Usines, Z.I Kheireddine -2015 Tunis-", "71 964 593"],
+                  ["21", "Cellcom", "25, rue de l'Artisanat Charguia II-2035 Ariana-", "71 941 444"],
+                  ["22", "City Cars", "31, rue des Usines, Zone Industrielle Kheireddine -2015 La Goulette-", "36 406 200"],
+                  ["23", "Compagnie d'Assurances et de Réassurances \"ASTREE\"", "45, avenue Kheireddine Pacha -1002 TUNIS-", "71 792 211"],
+                  ["24", "Compagnie Internationale de Leasing \"CIL\"", "16, avenue Jean Jaurès -1000 Tunis-", "71 336 655"],
+                  ["25", "Délice Holding", "Immeuble Joumena, Zone d'activité Khreireddine , la Goulette 2060 Tunis", "71 964 969"],
+                  ["26", "Essoukna", "46, rue Tarak Ibnou Zied Mutuelle ville - 1082 TUNIS -", "71 843 511"],
+                  ["27", "EURO-CYCLES", "Zone Industrielle KalâaKébira -4060 Sousse-", "73 342 036"],
+                  ["28", "Hannibal Lease S.A", "Immeuble Hannibal Lease, Rue du Lac Leman, Les Berges du Lac – Tunis-1053", "71 139 400"],
+                  ["29", "L'Accumulateur Tunisien ASSAD", "Rue de la Fonte Zone Industrielle Ben Arous BP. N°7 -2013 Ben Arous-", "71 381 688"],
+                  ["30", "Les Ciments de Bizerte", "Baie de Sebra BP 53 -7018 Bizerte-", "72 510 988"]
+                ]
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "rows_present": 30,
+                  "note": "List truncated at end of file; no total count for the full 'Marché Principal' roster is present in this document, so none is asserted."
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

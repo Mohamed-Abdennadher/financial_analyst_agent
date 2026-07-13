@@ -1,0 +1,43 @@
+# ── Virtual Environment ─────────────────────────────────────────
+.venv/
+
+# ── Environment & Secrets ───────────────────────────────────────
+.env
+
+# ── Python ──────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# ── Data & Artifacts (large, generated) ─────────────────────────
+data/raw/
+data/artifacts/
+data/store/
+
+# ── Local Testing / Scratch ─────────────────────────────────────
+testing_things.py
+testin3.py
+refined_table.html
+models/mini_cpm.py
+models/qwen_coder.py
+models/qwen_vl_2b.py
+main.py
+
+# ── MLflow ──────────────────────────────────────────────────────
+mlruns/
+
+# ── DuckDB ──────────────────────────────────────────────────────
+*.duckdb
+*.duckdb.wal
+
+# ── Jupyter ─────────────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ── IDE ─────────────────────────────────────────────────────────
+.vscode/
+.idea/
+
+# ── OS ──────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db

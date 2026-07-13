@@ -1,0 +1,1059 @@
+{
+  "dataset_name": "Financial_Pipeline_Golden_Dataset",
+  "dataset_metadata": {
+    "version": "3.2",
+    "description": "Golden dataset entry for rapport_dactivite_cmf_fr_12-10-2021_oriented.pdf. Same schema as rapport_annuel_cmf_2020.pdf: hierarchy-aware content_type, structural_target for CER/WER/TEDS, semantic_target for exact-match value extraction, generative_llm_target isolated from CI/CD scoring.",
+    "duplicate_source_note": "Textually identical to rapport_annuel_cmf_2020.pdf (same 15 pages). This upload additionally exposes a truncated raw-text-layer extraction beneath each page's visual rendering (e.g. Tableau 1/2 losing the 'Manufacturière' column value, Tableau 11 amortization text cut mid-sentence, Tableau 19 losing its rightmost value column). This is a page-boundary/column-width text-layer artifact from the PDF's raw text stream, not additional source content — ground truth below uses the complete values, not the truncated ones. This makes the file a useful eval case for whether an extraction pipeline correctly falls back to image-based OCR instead of trusting a lossy embedded text layer for wide tables."
+  },
+  "documents": [
+    {
+      "document_id": "rapport_dactivite_cmf_fr_12-10-2021_oriented.pdf",
+      "document_metadata_target": {
+        "doc_type": "Annual Report",
+        "entity": "Conseil du Marché Financier",
+        "year": 2026,
+        "language": "fr",
+        "physical_page_count": 15
+      },
+      "pages": [
+        {
+          "page_number": 257,
+          "blocks": [
+            {
+              "block_id": "p257_text_01",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "Au cours de l’année 2020, le montant des décaissements réalisés au profit de la restructuration, mise à niveau et privatisation s’élève à 70,5 MD et a concerné 9 projets, soit 11,1 % des projets réalisés."
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "montant_decaissements_restructuration_MD": 70.5,
+                  "nombre_projets_restructuration": 9,
+                  "pourcentage_projets_realises": 11.1
+                }
+              }
+            },
+            {
+              "block_id": "p257_text_02",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "Dans le même contexte, le montant des décaissements réalisés au profit des nouveaux promoteurs s’élève à 2,5 MD et a concerné 8 projets, soit respectivement 0,5 % des montants décaissés et 9,9 % des projets réalisés."
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "montant_decaissements_nouveaux_promoteurs_MD": 2.5,
+                  "nombre_projets_nouveaux_promoteurs": 8,
+                  "pourcentage_montants_decaisses": 0.5,
+                  "pourcentage_projets_realises": 9.9
+                }
+              }
+            },
+            {
+              "block_id": "p257_text_03",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "Par ailleurs, la répartition sectorielle des décaissements réalisés révèle la prédominance du secteur industriel qui s’élève à 226,3 MD se rapportant à 64 projets, soit 79 % des projets réalisés."
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "montant_secteur_industriel_MD": 226.3,
+                  "nombre_projets_secteur_industriel": 64,
+                  "pourcentage_projets_industriels": 79.0
+                }
+              }
+            },
+            {
+              "block_id": "p257_text_04",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "Les schémas suivants illustrent la répartition sectorielle des projets réalisés par les SICAR et leur répartition selon la nature de l’investisseur au titre de l’année 2020."
+              },
+              "semantic_target": {
+                "extracted_data": {}
+              }
+            },
+            {
+              "block_id": "p257_chart_01",
+              "content_type": "chart_pie",
+              "structural_target": {
+                "raw_text": "Répartition sectorielle des projets réalisés par les SICAR en 2020 Secteur des services 11,6% Secteur touristique 1,5% Secteur agricole 7,9% Secteur industriel 79%"
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "secteur_industriel_pct": 79.0,
+                  "secteur_services_pct": 11.6,
+                  "secteur_agricole_pct": 7.9,
+                  "secteur_touristique_pct": 1.5
+                }
+              },
+              "generative_llm_target": {
+                "_description": "Requires LLM-as-a-judge or BERTScore. Must NOT be included in exact-match CI/CD eval.",
+                "expected_description": "Ce graphique illustre la répartition sectorielle des projets réalisés par les SICAR en 2020. Le secteur industriel prédomine largement avec 79%, suivi du secteur des services (11,6%), agricole (7,9%) et touristique (1,5%)."
+              }
+            },
+            {
+              "block_id": "p257_chart_02",
+              "content_type": "chart_pie",
+              "structural_target": {
+                "raw_text": "Répartition des projets réalisés par les SICAR selon la nature de l'investisseur en 2020 Autres Emplois 1,2% Nouveaux promoteurs 9,9% Restructuration, mise à niveau & privatisation 11,1% Autres projets 77,8%"
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "autres_projets_pct": 77.8,
+                  "restructuration_privatisation_pct": 11.1,
+                  "nouveaux_promoteurs_pct": 9.9,
+                  "autres_emplois_pct": 1.2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "page_number": 259,
+          "blocks": [
+            {
+              "block_id": "p259_heading_1",
+              "content_type": "heading_1",
+              "structural_target": {
+                "raw_text": "III. ACTIVITÉ DU CAPITAL INVESTISSEMENT À LA FIN DE L’ANNÉE 2020"
+              },
+              "semantic_target": {
+                "extracted_data": {}
+              }
+            },
+            {
+              "block_id": "p259_heading_2_01",
+              "content_type": "heading_2",
+              "structural_target": {
+                "raw_text": "1. Les ressources globales"
+              },
+              "semantic_target": {
+                "extracted_data": {}
+              }
+            },
+            {
+              "block_id": "p259_text_01",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "Les ressources globales pour les véhicules de capital investissement soumises au contrôle du Conseil du Marché Financier ont atteint 3 838,8 MD, divisées entre les Fonds gérés par les sociétés de gestion d’OPCVM de capital investissement qui s’élèvent à 528,7 MD et les ressources mises à la disposition des sociétés d’investissement à capital risque soumises au contrôle du CMF qui s’élèvent à 3 310,1 MD."
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "ressources_globales_MD": 3838.8,
+                  "fonds_geres_opcvm_MD": 528.7,
+                  "ressources_sicar_MD": 3310.1
+                }
+              }
+            },
+            {
+              "block_id": "p259_heading_2_02",
+              "content_type": "heading_2",
+              "structural_target": {
+                "raw_text": "2. Les montants investis"
+              },
+              "semantic_target": {
+                "extracted_data": {}
+              }
+            },
+            {
+              "block_id": "p259_text_02",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "Les montants investis par les véhicules de capital investissement soumis au contrôle du Conseil du Marché Financier ont atteint 3 140,9 MD, divisés entre les montants investis par les OPCVM de capital investissement qui s’élèvent à 376,6 MD et les montants investis par les sociétés d’investissement à capital risque soumises au contrôle du CMF qui s’élèvent à 2 764,3 MD."
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "montants_investis_total_MD": 3140.9,
+                  "montants_investis_opcvm_MD": 376.6,
+                  "montants_investis_sicar_MD": 2764.3
+                }
+              }
+            },
+            {
+              "block_id": "p259_heading_2_03",
+              "content_type": "heading_2",
+              "structural_target": {
+                "raw_text": "3. Les montants non investis"
+              },
+              "semantic_target": {
+                "extracted_data": {}
+              }
+            },
+            {
+              "block_id": "p259_text_03",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "Les montants non investis par les véhicules de capital investissement soumis au contrôle du Conseil du Marché Financier ont atteint 697,9 MD, répartis entre les montants non investis par les OPCVM de capital investissement et qui s’élèvent à 152,1 MD et les montants non investis par les SICAR soumises au contrôle du Conseil du Marché Financier et qui s’élèvent à 545,8 MD."
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "montants_non_investis_total_MD": 697.9,
+                  "montants_non_investis_opcvm_MD": 152.1,
+                  "montants_non_investis_sicar_MD": 545.8
+                }
+              }
+            },
+            {
+              "block_id": "p259_text_04",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "Les montants non investis se répartissent en montants investis en placements financiers et monétaires pour un montant de 370,4 MD (31,5 MD concernent les OPCVM de capital investissement et 338,9 MD concernent les SICAR) et en disponibilités pour un montant 327,5 MD (120,6 MD concernent les OPCVM de capital investissement et 206,9 MD concernent les SICAR)."
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "placements_financiers_total_MD": 370.4,
+                  "placements_financiers_opcvm_MD": 31.5,
+                  "placements_financiers_sicar_MD": 338.9,
+                  "disponibilites_total_MD": 327.5,
+                  "disponibilites_opcvm_MD": 120.6,
+                  "disponibilites_sicar_MD": 206.9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "page_number": 261,
+          "blocks": [
+            {
+              "block_id": "p261_text_01",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "Le schéma suivant illustre la répartition de l’emploi de l’ensemble des ressources des SICAR soumises au contrôle du CMF."
+              },
+              "semantic_target": {
+                "extracted_data": {}
+              }
+            },
+            {
+              "block_id": "p261_chart_01",
+              "content_type": "chart_pie",
+              "structural_target": {
+                "raw_text": "La répartition de l'emploi de l’ensemble des ressources des SICAR soumises au contrôle du CMF en 2020 Montants investis en placements financiers et monétaires 10,2% Disponibilités 6,3% Montants investis 83,5%"
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "sicar_montants_investis_pct": 83.5,
+                  "sicar_placements_financiers_pct": 10.2,
+                  "sicar_disponibilites_pct": 6.3
+                }
+              }
+            },
+            {
+              "block_id": "p261_text_02",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "Les montants investis par les OPCVM de capital investissement représentent 71,2 % de l’ensemble de leurs ressources. Par contre, les montants non investis représentent 28,8 %."
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "opcvm_montants_investis_pct": 71.2,
+                  "opcvm_montants_non_investis_pct": 28.8
+                }
+              }
+            },
+            {
+              "block_id": "p261_text_03",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "Le schéma suivant illustre la répartition de l’emploi de l’ensemble des ressources des OPCVM de capital investissement."
+              },
+              "semantic_target": {
+                "extracted_data": {}
+              }
+            },
+            {
+              "block_id": "p261_chart_02",
+              "content_type": "chart_pie",
+              "structural_target": {
+                "raw_text": "La répartition de l'emploi de l’ensemble des ressources des OPCVM de capital investissement en 2020 Disponibilités 22,8% Montants investis en placements financiers et monétaires 6% Montants investis 71,2%"
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "opcvm_montants_investis_pct": 71.2,
+                  "opcvm_placements_financiers_pct": 6.0,
+                  "opcvm_disponibilites_pct": 22.8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "page_number": 263,
+          "blocks": [
+            {
+              "block_id": "p263_heading_1",
+              "content_type": "heading_1",
+              "structural_target": {
+                "raw_text": "BILAN (Exprimé en dinars)"
+              },
+              "semantic_target": {
+                "extracted_data": {}
+              }
+            },
+            {
+              "block_id": "p263_table_01",
+              "content_type": "table",
+              "structural_target": {
+                "grid": [
+                  ["", "31/12/2020", "31/12/2019", "31/12/2018", "31/12/2017"],
+                  ["ACTIFS:", "", "", "", ""],
+                  ["ACTIFS NON COURANTS", "6 477 792", "7 077 989", "26 342 627", "39 549 459"],
+                  ["dont immobilisations corporelles", "5 216 824", "5 673 859", "6 279 142", "6 939 259"],
+                  ["dont immobilisations financières", "1 217 814", "1 338 957", "20 056 967", "32 550 632"],
+                  ["ACTIFS COURANTS", "41 396 909", "40 061 077", "21 218 622", "7 774 059"],
+                  ["dont liquidités et équivalents de liquidités", "20 849 755", "2 157 432", "651 397", "873 459"],
+                  ["TOTAL ACTIFS :", "47 874 701", "47 139 066", "47 561 249", "47 323 518"],
+                  ["CAPITAUX PROPRES ET PASSIFS:", "", "", "", ""],
+                  ["CAPITAUX PROPRES", "45 490 883", "44 798 875", "44 925 641", "44 724 967"],
+                  ["Fonds de dotation", "5 000 000", "5 000 000", "5 000 000", "5 000 000"],
+                  ["Réserves et autres capitaux propres", "39 170 937", "39 324 793", "39 095 158", "38 823 774"],
+                  ["Résultats reportés", "82", "482", "192", "591"],
+                  ["Résultats de l'exercice", "1 319 863", "473 600", "830 290", "900 602"],
+                  ["PASSIFS", "2 383 819", "2 340 191", "2 635 608", "2 598 551"],
+                  ["dont passifs courants", "1 910 008", "1 905 554", "2 028 610", "1 835 007"],
+                  ["TOTAL CAPITAUX PROPRES ET PASSIFS", "47 874 701", "47 139 066", "47 561 249", "47 323 518"]
+                ]
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "total_actifs_2020": 47874701.0,
+                  "total_actifs_2019": 47139066.0,
+                  "total_capitaux_propres_passifs_2020": 47874701.0
+                }
+              }
+            },
+            {
+              "block_id": "p263_heading_2",
+              "content_type": "heading_1",
+              "structural_target": {
+                "raw_text": "État de Résultat (exprimé en dinars)"
+              },
+              "semantic_target": {
+                "extracted_data": {}
+              }
+            },
+            {
+              "block_id": "p263_table_02",
+              "content_type": "table",
+              "structural_target": {
+                "_description": "OCR extracts negative values using angle brackets like <14 693>. FY2020 'Charges d'exploitation' is printed without brackets in source despite being conceptually negative — preserved exactly as printed.",
+                "grid": [
+                  ["", "31/12/2020", "31/12/2019", "31/12/2018", "31/12/2017"],
+                  ["Synthèse de l’exploitation", "", "", "", ""],
+                  ["Produits d’exploitation", "8 244 357", "7 322 415", "7 559 865", "7 497 523"],
+                  ["dont redevances et assimilés", "8 163 672", "7 116 620", "7 516 338", "7 480 361"],
+                  ["Charges d’exploitation", "9 838 441", "<9 709 593>", "<9 128 414>", "<8 628 829>"],
+                  ["dont charges de personnel", "7 729 748", "7 361 358", "7 043 896", "6 488 267"],
+                  ["dont moyens logistiques", "1 263 219", "1 534 404", "1 153 895", "1 118 169"],
+                  ["dont formations et développement", "144 762", "142 489", "203 111", "220 920"],
+                  ["Résultat d’exploitation", "<1 594 085>", "<2 387 178>", "<1 568 549>", "<1 131 306>"],
+                  ["Gains ou pertes hors exploitation", "<397>", "<14 693>", "<7 659>", "<3 714>"],
+                  ["Résultat net de l’exercice :", "1 319 863", "473 600", "830 290", "900 602"]
+                ]
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "resultat_exploitation_2020": -1594085.0,
+                  "resultat_exploitation_2019": -2387178.0,
+                  "resultat_net_2020": 1319863.0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "page_number": 264,
+          "blocks": [
+            {
+              "block_id": "p264_heading_1",
+              "content_type": "heading_1",
+              "structural_target": {
+                "raw_text": "État des flux de trésorerie (exprimé en dinars)"
+              },
+              "semantic_target": {
+                "extracted_data": {}
+              }
+            },
+            {
+              "block_id": "p264_table_01",
+              "content_type": "table",
+              "structural_target": {
+                "grid": [
+                  ["", "31/12/2020", "31/12/2019", "31/12/2018", "31/12/2017"],
+                  ["Flux Financiers", "", "", "", ""],
+                  ["Flux liés à l'exploitation", "1 650 671", "1 210 902", "814 390", "1 350 969"],
+                  ["Encaissement sur redevances et commissions", "11 352 919", "11 019 003", "9 601 551", "9 987 015"],
+                  ["Encaissement divers", "82 897", "83 405", "43 125", "9 548"],
+                  ["Décaissement aux fournisseurs et au personnel", "<9 646 232>", "<9 883 506>", "<8 809 347>", "<8 641 623>"],
+                  ["Autres décaissements", "<138 914>", "<8 000>", "<20 939>", "<3 971>"],
+                  ["Flux liés à l'investissement", "17 041 651", "295 134", "<1 036 452>", "<1 900 321>"],
+                  ["Variation de Trésorerie", "18 692 322", "1 506 035", "<222 062>", "<549 353>"],
+                  ["Trésorerie au début de l’exercice", "2 157 432", "651 397", "873 459", "1 422 812"],
+                  ["Trésorerie à la clôture de l’exercice", "20 849 755", "2 157 432", "651 397", "873 459"]
+                ]
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "variation_tresorerie_2020": 18692322.0,
+                  "tresorerie_cloture_2020": 20849755.0
+                }
+              }
+            },
+            {
+              "block_id": "p264_heading_2",
+              "content_type": "heading_1",
+              "structural_target": {
+                "raw_text": "III. LES PRODUITS DU CONSEIL DU MARCHE FINANCIER EN 2020"
+              },
+              "semantic_target": {
+                "extracted_data": {}
+              }
+            },
+            {
+              "block_id": "p264_text_01",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "Le montant total des ressources du Conseil du Marché Financier en 2020 a atteint 12,710 millions de dinars contre 10,917 millions de dinars en 2019. La ventilation de ces ressources se présente comme suit :"
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "total_ressources_cmf_2020_MD": 12.710,
+                  "total_ressources_cmf_2019_MD": 10.917
+                }
+              }
+            },
+            {
+              "block_id": "p264_text_02",
+              "content_type": "list_item",
+              "structural_target": {
+                "raw_text": "- Les redevances perçues par le CMF sur l’activité de la BVMT ont atteint 2,934 millions de dinars en 2020 contre 2,442 millions de dinars en 2019, enregistrant ainsi une augmentation de 20%."
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "redevances_bvmt_2020_MD": 2.934,
+                  "redevances_bvmt_2019_MD": 2.442,
+                  "croissance_pct": 20.0
+                }
+              }
+            },
+            {
+              "block_id": "p264_text_03",
+              "content_type": "list_item",
+              "structural_target": {
+                "raw_text": "- Les redevances sur les actifs gérés par les OPC se sont élevées à 4,205 millions de dinars en 2020 contre 3,867 millions de dinars en 2019, réalisant ainsi une augmentation de 9%."
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "redevances_actifs_opc_2020_MD": 4.205,
+                  "redevances_actifs_opc_2019_MD": 3.867,
+                  "croissance_pct": 9.0
+                }
+              }
+            },
+            {
+              "block_id": "p264_text_04",
+              "content_type": "list_item",
+              "structural_target": {
+                "raw_text": "- Les commissions sur les émissions nouvelles et sur les visas ont atteint 0,743 millions de dinars en 2020 contre 0,538 millions de dinars en 2019, enregistrant ainsi une augmentation de 38 %."
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "commissions_emissions_visas_2020_MD": 0.743,
+                  "commissions_emissions_visas_2019_MD": 0.538,
+                  "croissance_pct": 38.0
+                }
+              }
+            },
+            {
+              "block_id": "p264_text_05",
+              "content_type": "list_item",
+              "structural_target": {
+                "_description": "Sentence is truncated by the page break in source; continues on page 265.",
+                "raw_text": "- Les autres produits qui proviennent essentiellement du placement des liquidités, de l’excédent de liquidités et des insertions au Bulletin Officiel du"
+              },
+              "semantic_target": {
+                "extracted_data": {}
+              }
+            }
+          ]
+        },
+        {
+          "page_number": 265,
+          "blocks": [
+            {
+              "block_id": "p265_text_01",
+              "content_type": "paragraph",
+              "structural_target": {
+                "_description": "Continuation of list item truncated at bottom of page 264.",
+                "raw_text": "CMF, s’élèvent à 4,730 millions de dinars en 2020 contre 3,860 millions de dinars en 2019 soit une augmentation de 23 %."
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "autres_produits_2020_MD": 4.730,
+                  "autres_produits_2019_MD": 3.860,
+                  "croissance_pct": 23.0
+                }
+              }
+            },
+            {
+              "block_id": "p265_heading_1",
+              "content_type": "heading_1",
+              "structural_target": {
+                "raw_text": "IV. LES CHARGES DU CONSEIL DU MARCHE FINANCIER EN 2020"
+              },
+              "semantic_target": {
+                "extracted_data": {}
+              }
+            },
+            {
+              "block_id": "p265_text_02",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "Les charges d’exploitation du Conseil du Marché Financier ont atteint 9,8 millions de dinars en 2020 contre 9,7 millions de dinars en 2019 enregistrant ainsi une hausse de 1,3% due essentiellement à l’évolution des charges salariales."
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "charges_exploitation_cmf_2020_MD": 9.8,
+                  "charges_exploitation_cmf_2019_MD": 9.7,
+                  "hausse_pct": 1.3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "page_number": 269,
+          "blocks": [
+            {
+              "block_id": "p269_heading_1",
+              "content_type": "heading_1",
+              "structural_target": {
+                "_description": "Section-divider page containing only a title; tests whether extraction correctly treats a heading-only page as a single block rather than fabricating body text.",
+                "raw_text": "LES ANNEXES"
+              },
+              "semantic_target": {
+                "extracted_data": {}
+              }
+            }
+          ]
+        },
+        {
+          "page_number": 270,
+          "blocks": [
+            {
+              "block_id": "p270_heading_1",
+              "content_type": "heading_1",
+              "structural_target": {
+                "raw_text": "Tableau 1 : Degré de respect du délai de dépôt auprès du CMF des documents approuvés par les AGO tenues en 2020 par les sociétés admises à la cote (répartition par secteur)."
+              },
+              "semantic_target": {
+                "extracted_data": {}
+              }
+            },
+            {
+              "block_id": "p270_table_01",
+              "content_type": "table",
+              "structural_target": {
+                "_description": "Multi-tier merged column headers (DOCUMENTS DEFINITIFS EXERCICE 2019 spans all data columns; SECTEUR FINANCIER spans Banques/Assurances/Leasing/Sociétés d'investissements; SECTEUR INDUSTRIEL spans Chimie/Agro-alimentaire/Manufacturière) preserved as literal header rows rather than flattened. This upload's raw text layer truncates the rightmost 'Manufacturière' values on several rows (e.g. shows '20' where source has full row data) — full values below are the correct ground truth, taken from the page's visual rendering.",
+                "grid": [
+                  ["", "", "DOCUMENTS DEFINITIFS (EXERCICE 2019)", "", "", "", "", "", "", "", "", ""],
+                  ["Dépôt", "Total", "SECTEUR FINANCIER", "", "", "", "COMMERCE & DISTRIBUTION", "SERVICES", "SECTEUR INDUSTRIEL", "", "", ""],
+                  ["", "", "Banques", "Assurances", "Leasing", "Sociétés d'investissements", "", "", "Chimie", "Agro-alimentaire", "Manufacturière"],
+                  ["TOTAL SOCIETES", "81", "12", "4", "7", "3", "3", "22", "6", "4", "20"],
+                  ["TOTAL SOCIETES AYANT DEPOSE", "73", "12", "4", "7", "3", "3", "17", "5", "4", "18"],
+                  ["En pourcentage", "90,12%", "100,00%", "100,00%", "100,00%", "100,00%", "100,00%", "77,27%", "83,33%", "100,00%", "90,00%"],
+                  ["DEPÔT DANS LES DELAIS", "32", "8", "3", "6", "2", "1", "7", "2", "2", "1"],
+                  ["En pourcentage", "43,84%", "66,67%", "75,00%", "85,71%", "66,67%", "33,33%", "41,18%", "40,00%", "50,00%", "5,56%"],
+                  ["DEPÔT EN RETARD", "41", "4", "1", "1", "1", "2", "10", "3", "2", "17"],
+                  ["En pourcentage", "56,16%", "33,33%", "25,00%", "14,29%", "33,33%", "66,67%", "58,82%", "60,00%", "50,00%", "94,44%"],
+                  ["* Inférieur à une semaine", "19", "3", "1", "1", "0", "1", "5", "3", "0", "5"],
+                  ["En pourcentage", "26,03%", "25,00%", "25,00%", "14,29%", "33,33%", "33,33%", "29,41%", "60,00%", "0,00%", "27,78%"],
+                  ["* Entre une et deux semaines", "10", "1", "0", "0", "1", "0", "2", "0", "1", "5"],
+                  ["En pourcentage", "13,70%", "8,33%", "0,00%", "0,00%", "33,33%", "0,00%", "11,76%", "0,00%", "25,00%", "27,78%"],
+                  ["*Plus de 2 semaines", "12", "0", "0", "0", "0", "1", "3", "0", "1", "7"],
+                  ["En pourcentage", "16,44%", "0,00%", "0,00%", "0,00%", "0,00%", "33,33%", "17,65%", "0,00%", "25,00%", "38,89%"],
+                  ["ABSENCE DE DEPOT*", "8", "0", "0", "0", "0", "0", "5", "1", "0", "2"],
+                  ["En pourcentage", "9,88%", "0,00%", "0,00%", "0,00%", "0,00%", "0,00%", "22,73%", "16,67%", "0,00%", "10,00%"]
+                ]
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "total_societes": 81,
+                  "total_societes_ayant_depose": 73,
+                  "depot_en_retard": 41
+                }
+              }
+            },
+            {
+              "block_id": "p270_text_01",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "Secteur financier (26) : 12 Banques, 4 Assurances, 7 Leasing, 3 Sociétés d'investissement.\nSecteur de commerce & distribution (3) : Monoprix, SMG, STEQ.\nSecteur des services (22) : Simpar, SITS, Essoukna, Tunisair, ARTES, SOTUMAG, SOTETEL, SOTRAPIL,SERVICOM, PGH, Ennakl Automobiles, Tel net Holding, Hexabyte, AeTech, One Tech Holding, Cellcom, City Cars, Tawasol, Délice Holding, MIP, U.A.D.H., Tunisie Valeurs.\nSecteur industriel (30) : 6 Chimie ( ALKIMIA, AIR LIQUIDE, ICF, SIPHAT, ADWYA,UNIMED) ; 4 Agro-Alimentaire ( SFBT, SOPAT, LAND’OR, CEREALIS S.A) ; 20 Manufacturière ( SIAME, SOTUVER, Electrostar, STIP,SOMOCER, Assad, Gif, TPR, Ciment de Bizerte, Carthage Cement, Les Ateliers Mécaniques de Sahel, Euro-Cycles, NEW BODY LINE, Lilas, SOTEMAIL, SOTIPAPIER, MPBS,Office Plast,SANIMED, Société Atelier du Meuble Intérieurs ) .\n*Comprenant les sociétés n'ayant pas tenues une AGO durant l'année 2020"
+              },
+              "semantic_target": {
+                "extracted_data": {}
+              }
+            }
+          ]
+        },
+        {
+          "page_number": 271,
+          "blocks": [
+            {
+              "block_id": "p271_heading_1",
+              "content_type": "heading_1",
+              "structural_target": {
+                "raw_text": "Tableau 2 : Degré de respect par les sociétés admises à la cote de la bourse du délai de dépôt auprès du CMF des états financiers intermédiaires tels qu'arrêtés au 30 juin 2020"
+              },
+              "semantic_target": {
+                "extracted_data": {}
+              }
+            },
+            {
+              "block_id": "p271_table_01",
+              "content_type": "table",
+              "structural_target": {
+                "_description": "This upload's raw text layer truncates the 'Manufacturière' column header entirely for this table. Full column preserved below from the visual rendering.",
+                "grid": [
+                  ["", "", "ETATS FINANCIERS INTERMEDIAIRES JUIN 2020", "", "", "", "", "", "", "", "", ""],
+                  ["Dépôt", "Total", "SECTEUR FINANCIER", "", "", "", "COMMERCE & DISTRIBUTION", "SERVICES", "SECTEUR INDUSTRIEL", "", "", ""],
+                  ["", "", "Banques", "Assurances", "Leasing", "Sociétés d'investissements", "", "", "Chimie", "Agro-alimentaire", "Manufacturière"],
+                  ["TOTAL SOCIETES", "81", "12", "4", "7", "3", "3", "22", "6", "4", "20"],
+                  ["TOTAL SOCIETES AYANT DEPOSE", "68", "12", "4", "7", "3", "3", "15", "5", "3", "16"],
+                  ["En pourcentage", "83,95%", "100,00%", "100,00%", "100,00%", "100,00%", "100,00%", "68,18%", "83,33%", "75,00%", "80,00%"],
+                  ["DEPÔT DANS LES DELAIS", "46", "6", "3", "6", "3", "2", "10", "5", "3", "8"],
+                  ["En pourcentage", "67,65%", "50,00%", "75,00%", "85,71%", "100,00%", "66,67%", "66,67%", "100,00%", "100,00%", "50,00%"],
+                  ["DEPÔT EN RETARD", "22", "6", "1", "1", "0", "1", "5", "0", "0", "8"],
+                  ["En pourcentage", "32,35%", "50,00%", "25,00%", "14,29%", "0,00%", "33,33%", "33,33%", "0,00%", "0,00%", "50,00%"],
+                  ["* Inférieur à 1 mois", "13", "3", "1", "1", "0", "0", "3", "0", "0", "5"],
+                  ["En pourcentage", "19,12%", "25,00%", "25,00%", "14,29%", "0,00%", "0,00%", "20,00%", "0,00%", "0,00%", "31,25%"],
+                  ["* Entre 1 et 2 mois", "6", "3", "0", "0", "0", "0", "1", "0", "0", "2"],
+                  ["En pourcentage", "8,82%", "25,00%", "0,00%", "0,00%", "0,00%", "0,00%", "6,67%", "0,00%", "0,00%", "12,50%"],
+                  ["* Plus de 2 mois", "3", "0", "0", "0", "0", "1", "1", "0", "0", "1"],
+                  ["En pourcentage", "4,41%", "0,00%", "0,00%", "0,00%", "0,00%", "33,33%", "6,67%", "0,00%", "0,00%", "6,25%"],
+                  ["ABSENCE DE DEPOT", "13", "0", "0", "0", "0", "0", "7", "1", "1", "4"],
+                  ["En pourcentage", "16,05%", "0,00%", "0,00%", "0,00%", "0,00%", "0,00%", "31,82%", "16,67%", "25,00%", "20,00%"]
+                ]
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "total_societes": 81,
+                  "total_societes_ayant_depose": 68,
+                  "depot_en_retard": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "page_number": 272,
+          "blocks": [
+            {
+              "block_id": "p272_heading_1",
+              "content_type": "heading_1",
+              "structural_target": {
+                "raw_text": "Tableau 3 : Degré de respect du délai légal de dépôt des déclarations de franchissements des seuils de participation durant l'année 2020"
+              },
+              "semantic_target": {
+                "extracted_data": {}
+              }
+            },
+            {
+              "block_id": "p272_table_01",
+              "content_type": "table",
+              "structural_target": {
+                "_description": "This upload's raw text layer cuts off the rightmost two columns ('Déclarations avec un retard de plus d'un an' and 'Absence des déclarations') mid-word ('Déclarati avec u retard d plus d'un'). Full columns preserved below from the visual rendering.",
+                "grid": [
+                  ["", "Total des déclarations", "Déclarations dans les délais", "en %", "Déclarations avec un retard inférieur à un mois", "en %", "Déclarations avec un retard d'un mois", "en %", "Déclarations avec un retard de plus d'un mois et moins d'un an", "en %", "Déclarations avec un retard de plus d'un an", "en %", "Absence des déclarations"],
+                  ["Personnes physiques", "5", "4", "21,05%", "1", "5,26%", "0", "0,00%", "0", "0,00%", "0", "0,00%", "1"],
+                  ["Personnes morales", "14", "7", "36,84%", "5", "26,32%", "0", "0,00%", "2", "10,53%", "0", "0,00%", "1"],
+                  ["Total", "19", "11", "57,89%", "6", "31,58%", "0", "0,00%", "2", "10,53%", "0", "0,00%", "2"]
+                ]
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "total_declarations": 19,
+                  "total_dans_delais": 11,
+                  "total_absence": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "page_number": 277,
+          "blocks": [
+            {
+              "block_id": "p277_heading_1",
+              "content_type": "heading_1",
+              "structural_target": {
+                "raw_text": "Tableau 8 : Emissions de titres de capital par les sociétés non admises à la cote en 2020"
+              },
+              "semantic_target": {
+                "extracted_data": {}
+              }
+            },
+            {
+              "block_id": "p277_table_01",
+              "content_type": "table",
+              "structural_target": {
+                "_description": "This upload's raw text layer truncates the rightmost columns ('Souscription publique et/ou Distribution entre actionnaires', 'Capitaux levés en D.') mid-word. Full values preserved below from the visual rendering.",
+                "grid": [
+                  ["N° de Visa", "Date de Visa", "Sociétés", "Nature de l'opération", "Montant nominal en D.", "Nbre de titres émis", "Nominal en D.", "Prix d'émission en D.", "Parité", "Jouissance", "Montant de l'augmentation en D.", "Période de souscription ou d'attribution", "Souscription publique et/ou Distribution entre actionnaires", "Capitaux levés en D."],
+                  ["-", "-", "Banque Zitouna", "En numéraire", "89.632.768", "89.632.768", "1", "1,000", "-", "01/01/20", "89.632.768", "15 jours ouvrables à compter de la date de publication de la notice", "Redistribution entre les actionnaires. Faculté de se limiter au montant souscrit à condition qu'il atteigne au moins les 3/4 de l'augmentation", "89.632.768"],
+                  ["-", "-", "Assurances Multirisques Ittihad -AMI Assurances-", "Incorporation de réserves", "17.847.756", "17.847.756", "1", "-", "27g/35a", "01/01/20", "17.847.756", "à partir du 20/11/20", "-", "-"]
+                ]
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "banque_zitouna_capitaux_leves_D": 89632768,
+                  "ami_assurances_montant_augmentation_D": 17847756
+                }
+              }
+            },
+            {
+              "block_id": "p277_heading_2",
+              "content_type": "heading_1",
+              "structural_target": {
+                "raw_text": "Tableau 09 : Etat des introductions en bourse en 2020"
+              },
+              "semantic_target": {
+                "extracted_data": {}
+              }
+            },
+            {
+              "block_id": "p277_table_02",
+              "content_type": "table",
+              "structural_target": {
+                "grid": [
+                  ["Société", "Nature de l’opération", "Capital admis", "Nombre de titres", "Nominal", "Date d’introduction", "Cours d’introduction", "Capitalisation boursière", "Date de 1ère cotation", "1er cours coté", "Variation en %"],
+                  ["Marché principal", "", "", "", "", "", "", "", "", "", ""],
+                  ["Asssurances Maghrebia S.A", "Offre à Prix Ferme et Placement Global d'actions anciennes", "45.000.000", "4.500.000", "10", "30/12/2020", "55,500", "249.750.000", "30/12/2020", "56,500", "1,80%"],
+                  ["Marché alternatif", "", "", "", "", "", "", "", "", "", ""],
+                  ["Néant", "", "", "", "", "", "", "", "", "", ""]
+                ]
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "maghrebia_capitalisation_boursiere_D": 249750000,
+                  "maghrebia_variation_pct": 1.80
+                }
+              }
+            },
+            {
+              "block_id": "p277_heading_3",
+              "content_type": "heading_1",
+              "structural_target": {
+                "raw_text": "Tableau 10 : Etat des procédures de première cotation visées durant l'année 2020"
+              },
+              "semantic_target": {
+                "extracted_data": {}
+              }
+            },
+            {
+              "block_id": "p277_table_03",
+              "content_type": "table",
+              "structural_target": {
+                "grid": [
+                  ["N° du visa", "Date du visa", "Société", "Nature de l'opération", "Initiateurs", "Nbre actions avant l'offre", "Nbre actions à céder", "Nbre actions objet de l'offre / % du capital", "Jouissance", "Prix en D.", "Montant de l'offre", "Période de validité de l'offre"],
+                  ["20-1048", "9/12/20", "Asssurances Maghrebia S.A", "Offre à Prix Ferme et Placement Global d'actions anciennes", "Union Financière Holding -UFH-", "3.882.792", "1.322.835", "Offre à Prix Ferme : 124 740 (2,77%)", "1/1/20", "55,500", "74.925.000", "du 22 au 25/12/20"],
+                  ["", "", "", "", "Personnes physiques", "617.208", "27.165", "Placement Global : 1 225 260 (27,23%)", "", "", "", ""],
+                  ["", "", "", "", "Total", "4.500.000", "1.350.000", "(30%) 1 350 000", "", "", "", ""]
+                ]
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "montant_offre_total_D": 74925000,
+                  "nbre_actions_offre_total": 1350000
+                }
+              }
+            }
+          ]
+        },
+        {
+          "page_number": 278,
+          "blocks": [
+            {
+              "block_id": "p278_heading_1",
+              "content_type": "heading_1",
+              "structural_target": {
+                "raw_text": "Tableau 11 : Emissions de titres de créance par les sociétés admises à la cote en 2020"
+              },
+              "semantic_target": {
+                "extracted_data": {}
+              }
+            },
+            {
+              "block_id": "p278_table_01",
+              "content_type": "table",
+              "structural_target": {
+                "_description": "This is strictly the page 278 portion of Tableau 11. Page 279 is a separate block to test pagination logic without penalization. This upload's raw text layer truncates 'Mode d'amortissement' text mid-word (e.g. 'la fin de la 7ème anné' / 'principal à l'échéance' cut off) and drops the '(1/5)' fraction suffixes on several amortization rows — full text preserved below from the visual rendering.",
+                "grid": [
+                  ["N° de Visa", "Date de Visa", "Société émettrice", "Intitulé de l'emprunt", "Montant visé en D", "Prix d'émission en D", "Durée", "Taux facial", "Montant souscrit en D", "Notation ou Garantie", "Période des souscriptions", "Période de prorogation", "Date de jouissance", "Date de clôture effective", "Mode d'amortissement"],
+                  ["20-1035", "26/02/2020", "Tunisie Leasing et Factoring-TLF-", "TLF 2020-1", "15 000 000 susceptible d'être porté à un maximum de 30.000.000", "100", "5 ans", "11,60%", "30.000.000", "BBB en date du 18/02/2020 par l'agence de notation Fitch Rating", "du 16/03 au 28/05/20", "11/06/20", "28/05/20", "21/05/20", "Amortissement annuel constant : 20 D (1/5)"],
+                  ["", "", "", "", "", "", "", "TMM + 2,75%", "0", "", "", "", "", "", ""],
+                  ["20-1036", "27/02/2020", "Société Tunisienne de Banque -STB-", "Subordonné STB 2020-1", "35 000 000 susceptible d'être porté à un maximum de 50.000.000", "100", "Catégorie A : 5 ans", "10,50%", "18.700.000", "-", "du 16/03 au 16/04/20", "30/04/20", "16/04/20", "29/04/20", "Amortissement annuel constant : 20 D (1/5)"],
+                  ["", "", "", "", "", "", "", "TMM + 3,0%", "0", "", "", "", "", "", ""],
+                  ["", "", "", "", "", "", "Catégorie B : 10 ans dont 5 ans de grâce (1)", "10,30%", "0", "", "", "", "", "", "Amortissement annuel constant : 20 D (1/5) à partir de la sixième année"],
+                  ["", "", "", "", "", "", "", "TMM + 3,40%", "0", "", "", "", "", "", ""],
+                  ["", "", "", "", "", "", "Catégorie C : 7 ans dont 2 ans de grâce", "11,00%", "11.300.000", "", "", "", "", "", "Amortissement annuel constant : 20 D (1/5) à partir de la 3ème année"],
+                  ["", "", "", "", "", "", "", "TMM + 3,0%", "0", "", "", "", "", "", ""],
+                  ["", "", "", "", "", "", "Catégorie D : 7 ans in fine", "TMM + 3,3%", "0", "", "", "", "", "", "Amortissement total à la fin de la 7ème année : 100 D (remboursement du principal à l'échéance)"],
+                  ["", "", "", "", "", "", "Catégorie E : 5 ans Coupon unique (2)", "11,30%", "20.000.000", "", "", "", "", "", "Remboursement du principal et des intérêts à la fin de la 5ème année"],
+                  ["-", "-", "Amen Bank", "Amen Bank Subordonné 2020-1 (3)", "40 000 000 susceptible d'être porté à un maximum de 60.000.000", "100", "Catégorie A : 5 ans", "11,30%", "annulé", "-", "du 16/03 au 18/05/20", "16/06/20", "18/05/20", "annulé", "Amortissement annuel constant : 20 D (1/5)"],
+                  ["", "", "", "", "", "", "", "TMM + 3,25%", "annulé", "", "", "", "", "", ""],
+                  ["", "", "", "", "", "", "Catégorie B : 7 ans dont 2 ans de grâce", "TMM + 3,50%", "annulé", "", "", "", "", "", "Amortissement annuel constant : 20 D (1/5) à partir de la 3ème année"],
+                  ["20-1400", "26/3/2020", "Compagnie Internationale de Leasing -CIL-", "CIL 2020-1", "10 000 000 susceptible d'être porté à un maximum de 15.000.000", "100", "5 ans", "10,50%", "15.000.000", "BBB- en date du 19/03/2020 par l'agence de notation Fitch Rating", "du 10/04 au 05/06/20", "08/07/20", "05/06/20", "27/05/20", "Amortissement semestriel constant : 10 D (1/10) (4)"],
+                  ["-", "-", "Hannibal Lease -HL-", "HL 2020-1 (3)", "10 000 000 susceptible d'être porté à un maximum de 15.000.000", "100", "5 ans", "11,25%", "15.000.000", "-", "du 22/06 au 28/07/20", "-", "28/07/20", "02/07/20", "Amortissement annuel constant : 20 D (1/5)"],
+                  ["-", "-", "Amen Bank", "Amen Bank Subordonné 2020-2 (3)", "20 000 000 susceptible d'être porté à un maximum de 40.000.000", "100", "Catégorie A : 5 ans", "9,50%", "13.500.000", "-", "du 21/07 au 23/09/20", "20/10/20", "23/09/20", "25/08/20", "Amortissement annuel constant : 20 D (1/5) et Paiement trimestriel des intérêts"],
+                  ["", "", "", "", "", "", "", "TMM +2,75%", "0", "", "", "", "", "", ""],
+                  ["", "", "", "", "", "", "Catégorie B : 5 ans Coupon unique", "9,75%", "26.500.000", "", "", "", "", "", "Remboursement du principal et des intérêts à la fin de la 5ème année"],
+                  ["", "", "", "", "", "", "", "TMM + 2,95%", "0", "", "", "", "", "", ""]
+                ]
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "stb_montant_souscrit_A_D": 18700000.0,
+                  "tlf_montant_souscrit_D": 30000000.0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "page_number": 279,
+          "blocks": [
+            {
+              "block_id": "p279_table_01",
+              "content_type": "table",
+              "structural_target": {
+                "_description": "Continuation of Tableau 11 from page 278. This upload's raw text layer truncates 'Mode d'amortissement' text into an unordered fragment list at the end of the page dump ('Amortissement a constant : 20 D', 'Amortissement t la fin de la 5ème', etc.) rather than keeping each description aligned to its row. Full aligned text preserved below from the visual rendering.",
+                "grid": [
+                  ["20-1041", "28/8/20", "Arab Tunisian Lease -ATL-", "ATL 2020-1", "20 000 000 susceptible d'être porté à un maximum de 40.000.000", "100", "Catégorie A : 5 ans", "10,30%", "40.000.000", "BBB- en date du 25/8/20 par l'agence de notation Fitch Rating", "du 14/09 au 16/10/20", "30/10/20", "16/10/20", "17/9/20", "Amortissement annuel constant : 20 D (1/5)"],
+                  ["", "", "", "", "", "", "Catégorie B : 5 ans", "TMM + 2,75%", "0", "", "", "", "", "", ""],
+                  ["20-1042", "31/8/20", "Hannibal Lease -HL-", "HL 2020-2", "30 000 000 susceptible d'être porté à un maximum de 40.000.000", "100", "Catégorie A : 5 ans (5)", "10,60%", "3.034.000", "BB- en date du 25/8/20 par l'agence de notation Fitch Rating", "du 15/09 au 13/11/20", "15/12/20", "13/11/20", "22/9/20", "Amortissement annuel constant : 20 D (1/5)"],
+                  ["", "", "", "", "", "", "", "TMM + 3,0%", "0", "", "", "", "", "", ""],
+                  ["", "", "", "", "", "", "Catégorie B : 5 ans", "10,60%", "36.966.000", "", "", "", "", "", ""],
+                  ["", "", "", "", "", "", "", "TMM + 3,0%", "0", "", "", "", "", "", ""],
+                  ["", "", "", "", "", "", "Catégorie C : 7 ans dont 2 ans de grâce", "10,70%", "0", "", "", "", "", "", "Amortissement annuel constant : 20 D (1/5) à partir de la 3ème année"],
+                  ["", "", "", "", "", "", "", "TMM + 3,25%", "0", "", "", "", "", "", ""],
+                  ["-", "-", "Baqnue Nationale Agricole -BNA-", "BNA Subordonné 2020-1 (3)", "40 000 000 susceptible d'être porté à un maximum de 70.000.000", "100", "Catégorie A : 5 ans", "9,50%", "40.500.000", "-", "du 20/10 au 23/11/20", "30/11/20", "23/11/20", "6/11/20", "Amortissement annuel constant : 20 D (1/5)"],
+                  ["", "", "", "", "", "", "", "TMM + 2,25%", "0", "", "", "", "", "", ""],
+                  ["", "", "", "", "", "", "Catégorie B : 7 ans dont 2 ans de grâce", "9,75%", "29.500.000", "", "", "", "", "", "Amortissement annuel constant : 20 D (1/5) à partir de la 3ème année"],
+                  ["", "", "", "", "", "", "", "TMM + 2,5%", "0", "", "", "", "", "", ""],
+                  ["20-1044", "9/10/20", "Attijari Leasing", "Attijari Leasing Subordonné 2020-1", "20 000 000 susceptible d'être porté à un maximum de 30.000.000", "100", "Catégorie A : 5 ans", "10,25%", "30.000.000", "BBB en date du 25/9/20 par l'agence de notation Fitch Rating", "du 27/10 au 27/11/20", "-", "27/11/20", "27/10/20", "Amortissement annuel constant : 20 D (1/5)"],
+                  ["", "", "", "", "", "", "Catégorie B : 5 ans", "TMM + 2,75%", "0", "", "", "", "", "", ""],
+                  ["-", "-", "Banque Internationale Arabe de Tunisie -BIAT-", "Emprunt Subordonné BIAT 2020-1 (3)", "100 000 000 susceptible d'être porté à un maximum de 200.000.000", "100", "Catégorie A : 5 ans (10)", "TMM + 2,25%", "1.200.000", "-", "du 16/10 au 16/12/20", "15/01/21", "16/12/20", "15/01/21", "Amortissement annuel constant : 20 D (1/5)"],
+                  ["", "", "", "", "", "", "", "8,50%", "5.100.000", "", "", "", "", "", ""],
+                  ["", "", "", "", "", "", "Catégorie B : 5 ans in fine (10)", "TMM + 2,50%", "0", "", "", "", "", "", "Amortissement total à la fin de la 5ème année : 100 D"],
+                  ["", "", "", "", "", "", "", "8,75%", "4.925.000", "", "", "", "", "", ""],
+                  ["", "", "", "", "", "", "Catégorie C : 5 ans (2)", "TMM + 2,50%", "0", "", "", "", "", "", "Amortissement annuel constant : 20 D (1/5)"],
+                  ["", "", "", "", "", "", "", "9,00%", "31.250.000", "", "", "", "", "", ""],
+                  ["", "", "", "", "", "", "Catégorie D : 5 ans in fine (2)", "TMM + 2,75%", "0", "", "", "", "", "", "Amortissement total à la fin de la 5ème année : 100 D (remboursement du principal à l'échéance)"],
+                  ["", "", "", "", "", "", "", "9,25%", "71.000.000", "", "", "", "", "", ""],
+                  ["-", "-", "Arab Tunisian Bank -ATB-", "ATB Subordonné 2020-1 (3)", "100 000 000", "100", "Catégorie A : 5 ans dont 1 an de grâce", "9,60%", "51.000.000", "-", "du 19 au 30/10/20", "-", "30/10/20", "30/10/20", "Amortissement annuel constant : 25 D (1/4) à partir de la 2ème année"],
+                  ["", "", "", "", "", "", "", "TMM + 2,40%", "0", "", "", "", "", "", ""],
+                  ["", "", "", "", "", "", "Catégorie B : 6 ans in fine", "9,95%", "49.000.000", "", "", "", "", "", "Amortissement total à la fin de la 6ème année : 100 D (remboursement du principal à l'échéance)"],
+                  ["", "", "", "", "", "", "", "TMM + 2,75%", "0", "", "", "", "", "", ""],
+                  ["20-1045", "4/11/20", "Tunisie Leasing et Factoring-TLF-", "TLF 2020 Subordonné", "15 000 000 susceptible d'être porté à un maximum de 20.000.000", "100", "5 ans", "TMM + 3,0%", "0", "BB+ en date du 26/10/20 par l'agence de notation Fitch Rating", "du 19/11/20 du 29/01/21", "12/02/21", "29/01/21", "20/11/20", "Amortissement annuel constant : 20 D (1/5)"],
+                  ["", "", "", "", "", "", "", "10,25%", "20.000.000", "", "", "", "", "", ""]
+                ]
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "atl_montant_souscrit_D": 40000000.0,
+                  "hl_montant_souscrit_A_D": 3034000.0,
+                  "biat_montant_souscrit_A_D": 1200000.0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "page_number": 290,
+          "blocks": [
+            {
+              "block_id": "p290_heading_1",
+              "content_type": "heading_1",
+              "structural_target": {
+                "raw_text": "Tableau n° 19: Rendement(1) Des Valeurs 2020"
+              },
+              "semantic_target": {
+                "extracted_data": {}
+              }
+            },
+            {
+              "block_id": "p290_table_01",
+              "content_type": "table",
+              "structural_target": {
+                "_description": "Fully extracted all 78 data rows to prevent penalizing TEDS/grid-shape validation on the largest table in the corpus. This upload's raw text layer drops the 'Rendement nominal' value column entirely (only 'Cours de clôture' pairs survive in the truncated dump) — full three-value rows preserved below from the visual rendering.",
+                "grid": [
+                  ["Valeur", "Cours de clôture 31/12/19", "Cours de clôture 31/12/20", "Rendement nominal"],
+                  ["SERVICOM", "0,610", "2,010", "229,51%"],
+                  ["UADH", "0,940", "2,770", "194,68%"],
+                  ["TUNINVEST-SICAR", "5,030", "14,300", "194,24%"],
+                  ["TAWASOL GP HOLDING", "0,250", "0,700", "180,00%"],
+                  ["GIF-FILTER", "0,610", "1,370", "124,59%"],
+                  ["AETECH", "0,330", "0,610", "84,85%"],
+                  ["ADWYA", "2,540", "4,470", "75,98%"],
+                  ["CARTHAGE CEMENT", "1,190", "1,900", "60,50%"],
+                  ["CEREALIS", "6,070", "9,200", "54,20%"],
+                  ["ASTREE", "44,010", "59,500", "48,83%"],
+                  ["DELICE HOLDING", "10,370", "14,900", "46,90%"],
+                  ["BH ASSURANCE", "33,300", "47,500", "45,65%"],
+                  ["SOTUMAG", "2,360", "3,180", "40,68%"],
+                  ["AMS", "0,640", "0,900", "40,63%"],
+                  ["EURO-CYCLES", "18,840", "25,600", "35,88%"],
+                  ["ESSOUKNA", "2,160", "2,860", "34,03%"],
+                  ["CELLCOM", "3,710", "4,970", "33,96%"],
+                  ["STEQ", "5,000", "6,500", "30,00%"],
+                  ["SFBT", "19,010", "19,010", "23,25%"],
+                  ["TUNISIE LEASING F", "8,400", "10,290", "22,50%"],
+                  ["SOTEMAIL", "2,900", "3,540", "22,07%"],
+                  ["CITY CARS", "7,330", "8,250", "20,74%"],
+                  ["AIR LIQUDE TSIE", "70,000", "77,850", "13,60%"],
+                  ["SITS", "2,150", "2,360", "9,77%"],
+                  ["SOTRAPIL", "11,820", "11,800", "8,71%"],
+                  ["CIL", "14,950", "16,140", "7,96%"],
+                  ["SOMOCER", "0,940", "1,000", "6,38%"],
+                  ["SAH", "11,750", "12,300", "5,96%"],
+                  ["PLAC. TSIE-SICAF", "46,500", "46,980", "5,76%"],
+                  ["SOTUVER", "8,350", "6,980", "4,31%"],
+                  ["UNIMED", "9,370", "9,750", "4,06%"],
+                  ["HANNIBAL LEASE", "4,540", "3,200", "3,97%"],
+                  ["ASSUR MAGHREBIA", "-", "57,500", "3,60%"],
+                  ["CIMENTS DE BIZERTE", "1,840", "1,900", "3,26%"],
+                  ["SANIMED", "1,850", "1,910", "3,24%"],
+                  ["ENNAKL AUTOMOBILES", "12,000", "12,300", "2,50%"],
+                  ["SIAME", "4,130", "4,090", "1,94%"],
+                  ["SPDIT - SICAF", "8,410", "7,630", "-2,14%"],
+                  ["TUNIS RE", "7,990", "7,790", "-2,50%"],
+                  ["BEST LEASE", "1,850", "1,800", "-2,70%"],
+                  ["ALKIMIA", "49,990", "47,800", "-4,38%"],
+                  ["WIFACK INT BANK", "6,850", "6,500", "-5,11%"],
+                  ["SOTETEL", "5,150", "4,880", "-5,24%"],
+                  ["TUNISAIR", "0,630", "0,590", "-6,35%"],
+                  ["ATL", "1,700", "1,590", "-6,47%"],
+                  ["NEW BODY LINE", "4,990", "4,380", "-7,21%"],
+                  ["TELNET HOLDING", "9,300", "8,400", "-7,53%"],
+                  ["STAR", "137,160", "122,980", "-7,55%"],
+                  ["LAND OR", "7,900", "7,070", "-8,23%"],
+                  ["ONE TECH HOLDING", "13,510", "12,000", "-9,33%"],
+                  ["ARTES", "4,880", "4,100", "-10,10%"],
+                  ["ATTIJARI LEASING", "12,500", "11,130", "-10,96%"],
+                  ["ELECTROSTAR", "1,340", "1,190", "-11,19%"],
+                  ["TPR", "4,740", "4,150", "-12,45%"],
+                  ["ATELIER MEUBLE INT", "4,000", "2,730", "-12,75%"],
+                  ["BT", "7,800", "6,800", "-12,82%"],
+                  ["BIAT", "114,000", "94,300", "-12,97%"],
+                  ["BTE (ADP)", "9,230", "7,980", "-13,54%"],
+                  ["ATTIJARI BANK", "32,690", "27,800", "-14,96%"],
+                  ["STIP", "1,100", "0,920", "-16,36%"],
+                  ["SIMPAR", "39,890", "33,000", "-17,27%"],
+                  ["POULINA GP HOLDING", "13,100", "10,390", "-18,40%"],
+                  ["OFFICEPLAST", "2,690", "2,100", "-18,59%"],
+                  ["MONOPRIX", "7,800", "6,160", "-21,03%"],
+                  ["BH", "11,940", "9,190", "-23,03%"],
+                  ["SOPAT", "1,690", "1,300", "-23,08%"],
+                  ["SIPHAT", "5,030", "3,840", "-23,66%"],
+                  ["MODERN LEASING", "1,750", "1,330", "-24,00%"],
+                  ["UIB", "22,890", "17,140", "-25,12%"],
+                  ["BNA", "11,890", "8,840", "-25,65%"],
+                  ["AMEN BANK", "29,190", "21,700", "-25,66%"],
+                  ["SOTIPAPIER", "6,980", "4,600", "-27,44%"],
+                  ["STB", "4,680", "3,350", "-28,42%"],
+                  ["ATB", "4,060", "2,860", "-29,56%"],
+                  ["MPBS", "5,800", "3,840", "-29,83%"],
+                  ["MAGASIN GENERAL", "28,140", "19,390", "-31,10%"],
+                  ["UBCI", "30,000", "20,120", "-32,93%"],
+                  ["ASSAD", "7,200", "4,440", "-34,86%"],
+                  ["ICF", "120,900", "70,000", "-35,48%"],
+                  ["MAGHREB INTERN PUB", "0,220", "0,140", "-36,36%"]
+                ]
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "servicom_rendement_pct": 229.51,
+                  "magasin_general_rendement_pct": -31.10
+                }
+              }
+            },
+            {
+              "block_id": "p290_text_01",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "(1) Rendement ajusté en fonction des augmentations du capital & du dividende versé au cours de 2020, relatif à l'excercice 2019"
+              },
+              "semantic_target": {
+                "extracted_data": {}
+              }
+            }
+          ]
+        },
+        {
+          "page_number": 294,
+          "blocks": [
+            {
+              "block_id": "p294_heading_1",
+              "content_type": "heading_1",
+              "structural_target": {
+                "raw_text": "Tableau 23 : Evolution des emplois des OPCVM obligataires en 2020"
+              },
+              "semantic_target": {
+                "extracted_data": {}
+              }
+            },
+            {
+              "block_id": "p294_table_01",
+              "content_type": "table",
+              "structural_target": {
+                "_description": "This upload's raw text layer drops the entire 31/12/2020 column pair from the dump. Full four-period table preserved below from the visual rendering.",
+                "grid": [
+                  ["LIBELLE", "31/03/2020", "", "30/06/2020", "", "30/09/2020", "", "31/12/2020", ""],
+                  ["", "Valeur*", "% de l'actif net", "Valeur*", "% de l'actif net", "Valeur*", "% de l'actif net", "Valeur**", "% de l'actif net"],
+                  ["PORTEFEUILLE TITRES", "1.977.111", "64,7%", "1.904.178", "60,0%", "1.984.625", "54,3%", "2.257.205", "55,7%"],
+                  ["ACTIONS ET VALEURS ASSIMILEES", "75.831", "2,5%", "74.042", "2,3%", "79.966", "2,2%", "132.502", "3,3%"],
+                  ["ACTIONS ET DROITS", "0", "0,0%", "0", "0,0%", "0", "0,0%", "0", "0,0%"],
+                  ["ACTIONS ET PARTS D'OPCVM", "75.831", "2,5%", "74.042", "2,3%", "79.966", "2,2%", "132.502", "3,3%"],
+                  ["OBLIGATIONS DE SOCIETES", "863.256", "28,3%", "805.189", "25,4%", "798.441", "21,9%", "929.106", "22,9%"],
+                  ["TITRES DE L'ETAT", "1.038.023", "34,0%", "1.024.947", "32,3%", "1.106.218", "30,3%", "1.195.597", "29,5%"],
+                  ["BTA", "1.007.247", "33,0%", "1.006.981", "31,7%", "1.090.224", "29,8%", "1.179.097", "29,1%"],
+                  ["EMPRUNT NATIONAL", "30.777", "1,0%", "17.967", "0,6%", "15.994", "0,4%", "16.500", "0,4%"],
+                  ["PLACEMENTS MONETAIRES ET DISPONIBILITES", "1.101.304", "36,0%", "1.299.576", "40,9%", "1.684.186", "46,1%", "1.820.154", "44,9%"],
+                  ["PLACEMENTS MONETAIRES", "509.519", "16,7%", "714.997", "22,5%", "994.966", "27,2%", "980.907", "24,2%"],
+                  ["BONS DE TRESOR A COURT TERME", "31.465", "1,0%", "70.704", "2,2%", "141.160", "3,9%", "183.600", "4,5%"],
+                  ["BILLETS DE TRESORERIE", "7.370", "0,2%", "21.370", "0,7%", "16.382", "0,4%", "19.493", "0,5%"],
+                  ["CERTIFICATS DE DEPOT", "453.233", "14,8%", "517.447", "16,3%", "701.604", "19,2%", "569.515", "14,1%"],
+                  ["PENSIONS LIVREES", "17.450", "0,6%", "105.475", "3,3%", "135.821", "3,7%", "208.299", "5,1%"],
+                  ["DISPONIBILITES", "591.786", "19,4%", "584.579", "18,4%", "689.220", "18,9%", "839.247", "20,7%"],
+                  ["AUTRES POSTES DE L'ACTIF", "16.866", "0,6%", "4.316", "0,1%", "2.622", "0,1%", "2.944", "0,1%"],
+                  ["TOTAL ACTIF", "3.095.281", "101,3%", "3.208.069", "101,0%", "3.671.434", "100,5%", "4.080.303", "100,7%"],
+                  ["TOTAL PASSIF", "39.972", "1,3%", "32.680", "1,0%", "18.740", "0,5%", "27.122", "0,7%"],
+                  ["ACTIF NET", "3.055.309", "100,0%", "3.175.390", "100,0%", "3.652.694", "100,0%", "4.053.182", "100,0%"]
+                ]
+              },
+              "semantic_target": {
+                "extracted_data": {
+                  "total_actif_31_12_2020": 4080303.0,
+                  "actif_net_31_12_2020": 4053182.0,
+                  "portefeuille_titres_31_12_2020": 2257205.0
+                }
+              }
+            },
+            {
+              "block_id": "p294_text_01",
+              "content_type": "paragraph",
+              "structural_target": {
+                "raw_text": "* SICAV\n** SICAV et FCP"
+              },
+              "semantic_target": {
+                "extracted_data": {}
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
